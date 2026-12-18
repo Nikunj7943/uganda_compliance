@@ -33,8 +33,9 @@ def safe_load_json(message):
 
 
 def efris_log_info(message):
-    # frappe.logger().info(message)
-    frappe.log_error("efris_log_info", message)
+    """Informational trace. Goes to the log file, not the Error Log doctype:
+    it is not an error and would otherwise add a row on every save."""
+    frappe.logger("uganda_compliance").info(message)
 
 
 def efris_log_warning(message):

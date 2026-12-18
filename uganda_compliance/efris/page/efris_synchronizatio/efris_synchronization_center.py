@@ -18,15 +18,13 @@ def process_pending_efris_entries():
     """
     Function processes all Pending EFRIS Processes Like EFRIS Invoices, EFRIS Credit Notes, EFRIS Debit Notes, EFRIS Purchase Receipts, and EFRIS Stock Entries.
     """
-    synchronization_settings = get_e_company_settings()
-    if not synchronization_settings:
-        frappe.throw(_("E-Invoicing Settings not found. Please configure E-Invoicing Settings first."))
-    if not validate_company(synchronization_settings.company):
-        frappe.throw(_("Invalid Company in E-Invoicing Settings. Please check the company configuration."))
+    # Scheduled hourly on every site. Nothing to do until E Invoicing Settings
+    # is configured and enabled for at least one company.
+    if not frappe.db.exists("E Invoicing Settings", {"enabled": 1}):
+        return
     try:
         process_pending_efris_stock_entries()
-        efris_log_info("Processing Pending EFRIS Entries", "EFRIS Synchronization Center")
- 
+        efris_log_info("Processing Pending EFRIS Entries")
     except Exception as e:        
         error_message = f"❌ EFRIS post failed for Stock Entry: {str(e)}"
         frappe.log_error(title=error_message[:140], message=frappe.get_traceback())

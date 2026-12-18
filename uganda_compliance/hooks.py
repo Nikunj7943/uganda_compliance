@@ -69,7 +69,10 @@ add_to_apps_screen = [
 # ------------
 
 # before_install = "uganda_compliance.install.before_install"
-# after_install = "uganda_compliance.install.after_install"
+# UOM codes are not a fixture (Frappe imports every file in fixtures/): importing a
+# UOM row would overwrite the site's enabled units. See efris/utils/uom_sync.py.
+after_install = "uganda_compliance.efris.utils.uom_sync.sync_efris_uoms"
+after_migrate = "uganda_compliance.efris.utils.uom_sync.sync_efris_uoms"
 
 
 # Uninstallation
@@ -295,7 +298,6 @@ doctype_list_js = {
 fixtures = [
     "E Tax Category",
     "EFRIS Commodity Code",
-    "UOM",
     {
         "doctype": "Print Format",
         "filters": {

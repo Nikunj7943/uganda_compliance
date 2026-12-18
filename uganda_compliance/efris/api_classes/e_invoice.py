@@ -1493,7 +1493,8 @@ def validate_company(doc):
         )
 
         if not einvoicing_settings:
-            efris_log_error(
+            # Not an error: EFRIS is simply not set up for this company.
+            efris_log_info(
                 f"No E Invoicing Settings found for company: {company_name}"
             )
             return False
